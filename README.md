@@ -41,8 +41,14 @@ data/polylines/<연도>.json   활동 id → 인코딩 polyline (지도용, 연�
 scripts/build_data.py    아카이브 CSV + polyline → data/*.json
 scripts/stream_archive.py 2.6GB 아카이브 zip을 저장하지 않고 스트리밍으로 필요한 것만 추출
 scripts/sync_strava.py   주기 동기화(공식 API 또는 웹 세션 쿠키)
-.github/workflows/deploy.yml  main 푸시 시 GitHub Pages 배포
 .github/workflows/sync.yml    매일 07:20 KST 동기화(시크릿 있을 때만)
+```
+
+GitHub Pages 배포는 **별도 워크플로우 없이** 저장소 설정의 기본 방식
+(*Deploy from a branch* — `main` / 루트)으로만 이뤄집니다. 정적 파일이라 빌드 단계가 없으므로
+커스텀 `deploy.yml`은 기본 배포와 충돌해 제거했습니다(2026-12-07).
+
+```
 ```
 
 ## 데이터 갱신 방법
